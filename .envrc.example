@@ -1,11 +1,6 @@
-export AWS_DEFAULT_PROFILE="levi-personal-admin"
-export CLOUDSDK_ACTIVE_CONFIG_NAME="lz-admin"
+export AWS_DEFAULT_PROFILE="your-aws-profile-name"
+export TF_VAR_gcp_organization_id=""
+export TF_VAR_gcp_billing_account_id=""
+export CLOUDSDK_ACTIVE_CONFIG_NAME="sgfdevs-admin"
 GOOGLE_OAUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)" || return 1
 export GOOGLE_OAUTH_ACCESS_TOKEN
-
-# Set the existing display names before the first import, not the desired new names.
-# export TF_VAR_tip_calculator_project_display_name="..."
-# export TF_VAR_tip_calculator_android_display_name="..."
-# export TF_VAR_tip_calculator_ios_display_name="..."
-# Only list services verified to be enabled already.
-# export TF_VAR_tip_calculator_existing_services='[]'
