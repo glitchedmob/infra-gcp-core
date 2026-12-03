@@ -1,15 +1,13 @@
-.PHONY: help tf-init tf-plan tf-show tf-output tf-apply tf-validate tf-format tf-lint tf-lint-fix tf-providers-lock
+.PHONY: help tf-init tf-plan tf-show tf-output tf-apply tf-validate tf-format tf-lint-fix tf-providers-lock
 
 TF_DIR := src/tf
-ENVRC ?= $(CURDIR)/.envrc
+ENVRC := $(CURDIR)/.envrc
 SHELL := bash
-TOFU ?= tofu
 
 help:
 	@echo "OpenTofu commands:"
-	@echo "  Init:              make tf-init"
-	@echo "  Init without auth: make tf-init ENVRC=/dev/null ARGS='-backend=false'"
-	@echo "  Plan:              make tf-plan [ARGS='-out=tfplan']"
+	@echo "  Init:              make tf-init [ARGS='-backend=false']"
+	@echo "  Plan:              make tf-plan [ARGS='-out=tfplan -destroy']"
 	@echo "  Show:              make tf-show ARGS=<planfile>"
 	@echo "  Output:            make tf-output [ARGS='-json']"
 	@echo "  Apply:             make tf-apply [ARGS='tfplan']"
@@ -19,33 +17,31 @@ help:
 	@echo "  Providers lock:    make tf-providers-lock"
 
 tf-init:
-	@source "$(ENVRC)" && $(TOFU) -chdir=$(TF_DIR) init $(ARGS)
+	@source "$(ENVRC)" && cd $(TF_DIR) && tofu init $(ARGS)
 
 tf-plan:
-	@source "$(ENVRC)" && $(TOFU) -chdir=$(TF_DIR) plan $(ARGS)
+	@source "$(ENVRC)" && cd $(TF_DIR) && tofu plan $(ARGS)
 
 tf-show:
-	@source "$(ENVRC)" && $(TOFU) -chdir=$(TF_DIR) show $(ARGS)
+	@source "$(ENVRC)" && cd $(TF_DIR) && tofu show $(ARGS)
 
 tf-output:
-	@source "$(ENVRC)" && $(TOFU) -chdir=$(TF_DIR) output $(ARGS)
+	@source "$(ENVRC)" && cd $(TF_DIR) && tofu output $(ARGS)
 
 tf-apply:
-	@source "$(ENVRC)" && $(TOFU) -chdir=$(TF_DIR) apply $(ARGS)
+	@source "$(ENVRC)" && cd $(TF_DIR) && tofu apply $(ARGS)
 
 tf-validate:
-	$(TOFU) -chdir=$(TF_DIR) validate
+	@cd $(TF_DIR) && tofu validate
 
 tf-format:
-	$(TOFU) -chdir=$(TF_DIR) fmt -check -recursive
-
-tf-lint: tf-format
+	@cd $(TF_DIR) && tofu fmt -check -recursive
 
 tf-lint-fix:
-	$(TOFU) -chdir=$(TF_DIR) fmt -recursive
+	@cd $(TF_DIR) && tofu fmt -recursive
 
 tf-providers-lock:
-	@source "$(ENVRC)" && $(TOFU) -chdir=$(TF_DIR) providers lock \
+	@source "$(ENVRC)" && cd $(TF_DIR) && tofu providers lock \
 		-platform=darwin_amd64 \
 		-platform=darwin_arm64 \
 		-platform=linux_amd64 \
