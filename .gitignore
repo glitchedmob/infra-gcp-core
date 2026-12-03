@@ -1,0 +1,17 @@
+# Local credentials and inputs
+.envrc
+.envrc.local
+application_default_credentials.json
+gha-creds-*.json
+*.tfvars
+*.tfvars.json
+
+# OpenTofu working data
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+tfplan.*
+crash.log
+crash.*.log
