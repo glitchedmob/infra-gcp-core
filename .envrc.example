@@ -1,0 +1,9 @@
+export AWS_PROFILE="levi-personal-admin"
+
+# Use Google Application Default Credentials with access to tip-calculator-fa44f.
+# Set the existing display names before the first import, not the desired new names.
+# export TF_VAR_tip_calculator_project_display_name="..."
+# export TF_VAR_tip_calculator_android_display_name="..."
+# export TF_VAR_tip_calculator_ios_display_name="..."
+# Only list services verified to be enabled already.
+# export TF_VAR_tip_calculator_existing_services='[]'
