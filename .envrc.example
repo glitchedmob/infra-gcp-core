@@ -1,6 +1,8 @@
-export AWS_PROFILE="levi-personal-admin"
+export AWS_DEFAULT_PROFILE="levi-personal-admin"
+export CLOUDSDK_ACTIVE_CONFIG_NAME="lz-admin"
+GOOGLE_OAUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)" || return 1
+export GOOGLE_OAUTH_ACCESS_TOKEN
 
-# Use Google Application Default Credentials with access to tip-calculator-fa44f.
 # Set the existing display names before the first import, not the desired new names.
 # export TF_VAR_tip_calculator_project_display_name="..."
 # export TF_VAR_tip_calculator_android_display_name="..."

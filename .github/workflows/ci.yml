@@ -19,5 +19,5 @@ jobs:
           persist-credentials: false
       - uses: opentofu/setup-opentofu@v2
       - run: make tf-format
-      - run: make tf-init ARGS="-backend=false -input=false -lockfile=readonly"
+      - run: make tf-init ENVRC=/dev/null ARGS="-backend=false -input=false -lockfile=readonly"
       - run: make tf-validate
